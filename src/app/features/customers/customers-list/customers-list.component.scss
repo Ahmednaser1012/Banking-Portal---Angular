@@ -1,0 +1,15 @@
+ 
+.page-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover td {
+    background: #f8fafc;
+  }
+}

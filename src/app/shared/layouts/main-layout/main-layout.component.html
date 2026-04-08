@@ -1,0 +1,26 @@
+<div class="layout-wrapper">
+
+  <!-- Mobile -->
+  <div
+    class="mobile-overlay"
+    [class.visible]="isMobileOpen()"
+    (click)="toggleMobile()"
+  ></div>
+
+
+  <app-sidebar
+    [sidebarItems]="sidebarItems"
+    [isMobileOpen]="isMobileOpen()"
+    (onToggleMobile)="toggleMobile()"
+  />
+
+  <!-- Main content -->
+  <div class="main-content">
+    <app-navbar (onMenuToggle)="toggleMobile()" />
+
+    <div class="page-content">
+      <router-outlet />
+    </div>
+  </div>
+
+</div>

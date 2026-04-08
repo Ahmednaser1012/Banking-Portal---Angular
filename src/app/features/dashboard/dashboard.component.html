@@ -1,0 +1,35 @@
+<div class="page-title">Dashboard</div>
+
+<div class="stats-grid">
+
+  <div class="stat-card">
+    <div class="stat-icon blue">
+      <i class="pi pi-users"></i>
+    </div>
+    <div class="stat-info">
+      <span class="stat-value">{{ totalCustomers() }}</span>
+      <span class="stat-label">Total Customers</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon green">
+      <i class="pi pi-credit-card"></i>
+    </div>
+    <div class="stat-info">
+      <span class="stat-value">{{ totalAccounts() }}</span>
+      <span class="stat-label">Total Accounts</span>
+    </div>
+  </div>
+
+  <div class="stat-card clickable" (click)="goToCustomers()">
+    <div class="stat-icon purple">
+      <i class="pi pi-arrow-right"></i>
+    </div>
+    <div class="stat-info">
+      <span class="stat-value">View</span>
+      <span class="stat-label">Go to Customers</span>
+    </div>
+  </div>
+
+</div>

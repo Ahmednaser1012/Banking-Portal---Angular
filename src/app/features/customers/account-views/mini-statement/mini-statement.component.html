@@ -1,0 +1,54 @@
+<div class="page-header">
+  <button class="back-btn" (click)="goBack()">
+    <i class="pi pi-arrow-left"></i> Back
+  </button>
+  <h2 class="page-title">Mini Statement</h2>
+</div>
+
+<div class="card">
+  <div class="controls">
+    <label>Show last</label>
+    <p-inputnumber [(ngModel)]="n" [min]="1" [max]="100" [showButtons]="true" />
+    <button class="apply-btn" (click)="load()">Apply</button>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="card mt">
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" />
+  </div>
+}
+
+@if (error()) {
+  <p-message severity="error" [text]="error()!" />
+}
+
+@if (!loading() && !error()) {
+  <div class="card mt">
+    <p-table [value]="transactions()" [rows]="10" [paginator]="transactions().length > 10">
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="date">Date <p-sortIcon field="date" /></th>
+          <th>Type</th>
+          <th pSortableColumn="amount">Amount <p-sortIcon field="amount" /></th>
+          <th>Merchant</th>
+          <th>Category</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-t>
+        <tr>
+          <td>{{ t.date }}</td>
+          <td><span [class]="'badge badge-' + t.type.toLowerCase()">{{ t.type }}</span></td>
+          <td [class]="t.type === 'Debit' ? 'debit' : 'credit'">{{ t.amount | number:'1.2-2' }}</td>
+          <td>{{ t.merchant }}</td>
+          <td>{{ t.category }}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr><td colspan="5" style="text-align:center; padding:24px;">No transactions found</td></tr>
+      </ng-template>
+    </p-table>
+  </div>
+}

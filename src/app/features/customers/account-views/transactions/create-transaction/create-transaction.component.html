@@ -1,0 +1,50 @@
+<p-dialog
+  [(visible)]="visible"
+  (visibleChange)="visibleChange.emit($event)"
+  header="Create Transaction"
+  [modal]="true"
+  [style]="{ width: '100%', maxWidth: '500px' }"
+>
+  <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()" class="create-transaction-form">
+
+    @if (formError) {
+      <p-message severity="error" [text]="formError" />
+    }
+
+    <div class="form-group">
+      <label>Transaction Type *</label>
+      <p-select formControlName="type" [options]="transactionTypes()" optionLabel="label" optionValue="code" placeholder="Select type" appendTo="body" />
+      @if (typeError) { <small class="error">{{ typeError }}</small> }
+    </div>
+
+    <div class="form-group">
+      <label>Amount *</label>
+      <p-inputnumber formControlName="amount" [minFractionDigits]="2" [maxFractionDigits]="2" placeholder="0.00" />
+      @if (amountError) { <small class="error">{{ amountError }}</small> }
+    </div>
+
+    <div class="form-group">
+      <label>Date *</label>
+      <p-datepicker formControlName="date" dateFormat="yy-mm-dd" placeholder="Select date" appendTo="body" />
+      @if (dateError) { <small class="error">{{ dateError }}</small> }
+    </div>
+
+    <div class="form-group">
+      <label>Merchant *</label>
+      <input pInputText formControlName="merchant" placeholder="Enter merchant name" class="w-full" />
+      @if (merchantError) { <small class="error">{{ merchantError }}</small> }
+    </div>
+
+    <div class="form-group">
+      <label>Category *</label>
+      <p-select formControlName="category" [options]="categories()" placeholder="Select category" appendTo="body" />
+      @if (categoryError) { <small class="error">{{ categoryError }}</small> }
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="cancel-btn" (click)="closeDialog()">Cancel</button>
+      <button type="submit" class="submit-btn" [disabled]="transactionForm.invalid">Create</button>
+    </div>
+
+  </form>
+</p-dialog>

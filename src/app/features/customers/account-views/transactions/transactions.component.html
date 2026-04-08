@@ -1,0 +1,89 @@
+<div class="page-header">
+  <button class="back-btn" (click)="goBack()">
+    <i class="pi pi-arrow-left"></i>
+    Back
+  </button>
+  <div>
+    <h2 class="page-title">Transactions</h2>
+    @if (account()) {
+      <span class="account-id">Account: {{ account()!.id }}</span>
+    }
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="card">
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" />
+  </div>
+}
+
+@if (error()) {
+  <p-message severity="error" [text]="error()!" />
+}
+
+@if (!loading() && !error()) {
+
+  <!-- Filters -->
+  <div class="card">
+    <form [formGroup]="filterForm" class="filters">
+      <div class="filter-item">
+        <label>Date Range</label>
+        <p-datepicker formControlName="dateRange" selectionMode="range" dateFormat="yy-mm-dd" placeholder="Select range" />
+      </div>
+      <div class="filter-item">
+        <label>Type</label>
+        <p-select formControlName="type" [options]="transactionTypes()" optionLabel="label" optionValue="code" placeholder="All types" [showClear]="true" />
+      </div>
+      <div class="filter-item">
+        <label>Category</label>
+        <p-select formControlName="category" [options]="categories()" placeholder="All categories" [showClear]="true" />
+      </div>
+      <div class="filter-actions">
+        <button type="button" class="reset-btn" (click)="resetFilters()">
+          <i class="pi pi-refresh"></i> Reset
+        </button>
+        <button type="button" class="create-btn" (click)="showCreateDialog.set(true)">
+          <i class="pi pi-plus"></i> New Transaction
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Table -->
+  <div class="card mt">
+    <p-table [value]="filtered()" [rows]="50" [paginator]="filtered().length > 50">
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="date">Date <p-sortIcon field="date" /></th>
+          <th>Type</th>
+          <th pSortableColumn="amount">Amount <p-sortIcon field="amount" /></th>
+          <th>Merchant</th>
+          <th>Category</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-t>
+        <tr>
+          <td>{{ t.date }}</td>
+          <td><span [class]="'badge badge-' + t.type.toLowerCase()">{{ t.type }}</span></td>
+          <td [class]="t.type === 'Debit' ? 'debit' : 'credit'">{{ t.amount | number:'1.2-2' }}</td>
+          <td>{{ t.merchant }}</td>
+          <td>{{ t.category }}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr><td colspan="5" style="text-align:center; padding: 24px;">No transactions found</td></tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+}
+
+<app-create-transaction
+  [visible]="showCreateDialog()"
+  (visibleChange)="showCreateDialog.set($event)"
+  [currentBalance]="account()?.balance || 0"
+  (success)="showCreateDialog.set(false)"
+/>

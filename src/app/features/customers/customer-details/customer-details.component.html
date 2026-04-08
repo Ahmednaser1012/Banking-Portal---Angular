@@ -1,0 +1,102 @@
+<div class="page-header">
+  <button class="back-btn" (click)="goBack()">
+    <i class="pi pi-arrow-left"></i>
+    Back to Customers
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="card">
+    <p-skeleton width="120px" height="20px" class="mb" />
+    <div class="info-grid">
+      <div class="info-item"><p-skeleton width="60px" height="12px" /><p-skeleton width="140px" height="16px" /></div>
+      <div class="info-item"><p-skeleton width="60px" height="12px" /><p-skeleton width="140px" height="16px" /></div>
+      <div class="info-item"><p-skeleton width="60px" height="12px" /><p-skeleton width="140px" height="16px" /></div>
+      <div class="info-item"><p-skeleton width="60px" height="12px" /><p-skeleton width="140px" height="16px" /></div>
+      <div class="info-item"><p-skeleton width="60px" height="12px" /><p-skeleton width="140px" height="16px" /></div>
+      <div class="info-item"><p-skeleton width="60px" height="12px" /><p-skeleton width="140px" height="16px" /></div>
+    </div>
+  </div>
+  <div class="card mt">
+    <p-skeleton width="80px" height="20px" class="mb" />
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" />
+  </div>
+}
+
+@if (error()) {
+  <p-message severity="error" [text]="error()!" />
+}
+
+@if (!loading() && !error()) {
+
+  @if (customer(); as c) {
+    <div class="card">
+      <h2 class="section-title">Customer Details</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Name</span>
+          <span class="value">{{ c.name }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">CIF</span>
+          <span class="value">{{ c.CIF }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">National ID</span>
+          <span class="value">{{ c.nationalId }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Segment</span>
+          <span class="badge">{{ c.segment }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Email</span>
+          <span class="value">{{ c.email }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Phone</span>
+          <span class="value">{{ c.phone }}</span>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="card mt">
+    <h3 class="section-title">Accounts</h3>
+    <p-table [value]="accounts()" [rows]="10" [paginator]="true">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Account ID</th>
+          <th>Type</th>
+          <th>Currency</th>
+          <th>Balance</th>
+          <th>IBAN</th>
+          <th>Status</th>
+          <th style="width:80px; text-align:center;">Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-account>
+        <tr>
+          <td>{{ account.id }}</td>
+          <td>{{ account.type }}</td>
+          <td>{{ account.currency }}</td>
+          <td>{{ account.balance | currencyFormat: account.currency }}</td>
+          <td>{{ account.iban }}</td>
+          <td>
+            <p-tag [value]="account.status" [severity]="getStatusSeverity(account.status)" />
+          </td>
+          <td style="text-align:center;">
+            <button class="view-btn" (click)="menu.toggle($event); setSelected(account)">
+              <i class="pi pi-ellipsis-v"></i>
+            </button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <p-menu #menu [model]="accountMenuItems" [popup]="true" appendTo="body" />
+
+}

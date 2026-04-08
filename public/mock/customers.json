@@ -1,0 +1,42 @@
+[
+  {
+    "CIF": "C001",
+    "name": "Ahmed Ali",
+    "nationalId": "29810251234567",
+    "segment": "Retail",
+    "email": "ahmed.ali@mail.com",
+    "phone": "+201001234567"
+  },
+  {
+    "CIF": "C002",
+    "name": "Mona Hassan",
+    "nationalId": "29004151234568",
+    "segment": "Priority",
+    "email": "mona.hassan@mail.com",
+    "phone": "+201112345678"
+  },
+  {
+    "CIF": "C003",
+    "name": "Mohamed Salah",
+    "nationalId": "29506151234569",
+    "segment": "Priority",
+    "email": "mohamed.salah@mail.com",
+    "phone": "+201223456789"
+  },
+  {
+    "CIF": "C004",
+    "name": "Fatma Ibrahim",
+    "nationalId": "28703151234570",
+    "segment": "Retail",
+    "email": "fatma.ibrahim@mail.com",
+    "phone": "+201334567890"
+  },
+  {
+    "CIF": "C005",
+    "name": "Omar Farouk",
+    "nationalId": "29208151234571",
+    "segment": "Wealth",
+    "email": "omar.farouk@mail.com",
+    "phone": "+201445678901"
+  }
+]

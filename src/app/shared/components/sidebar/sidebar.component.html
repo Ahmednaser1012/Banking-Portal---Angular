@@ -1,0 +1,35 @@
+<aside class="sidebar" [class.collapsed]="isCollapsed()" [class.mobile-open]="isMobileOpen">
+
+  <!-- Collapse Toggle -->
+  <button class="collapse-btn" (click)="toggleCollapse()" title="Toggle sidebar">
+    <i class="pi" [class.pi-chevron-left]="!isCollapsed()" [class.pi-chevron-right]="isCollapsed()"></i>
+  </button>
+
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <i class="pi pi-building-columns"></i>
+    </div>
+    <div class="logo-text" [class.hidden-text]="isCollapsed()">
+      <span class="logo-title">Banking</span>
+      <span class="logo-sub">Portal</span>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="sidebar-nav">
+    @for (item of sidebarItems; track item.link) {
+      <a
+        [routerLink]="item.link"
+        routerLinkActive="active"
+        class="nav-item"
+        [class.centered]="isCollapsed()"
+        [title]="isCollapsed() ? item.title : ''"
+      >
+        <i [class]="item.icon"></i>
+        <span class="nav-label" [class.hidden-text]="isCollapsed()">{{ item.title }}</span>
+      </a>
+    }
+  </nav>
+
+</aside>

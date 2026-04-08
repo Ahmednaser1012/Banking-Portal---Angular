@@ -1,0 +1,31 @@
+<header class="navbar">
+  <!-- Mobile menu toggle -->
+  <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
+    <i class="pi pi-bars"></i>
+  </button>
+
+  <!-- Page title area -->
+  <div class="navbar-brand">
+    <i class="pi pi-building-columns brand-icon"></i>
+    <span class="brand-name">Banking Portal</span>
+  </div>
+
+  <!-- Right actions -->
+  <div class="navbar-actions">
+    <button class="action-btn" title="Notifications">
+      <i class="pi pi-bell"></i>
+    </button>
+
+    <div class="divider"></div>
+
+    <div class="user-menu">
+      <div class="user-avatar">
+        <i class="pi pi-user"></i>
+      </div>
+      <span class="user-name">Admin</span>
+      <button class="logout-btn" (click)="logout()" title="Logout">
+        <i class="pi pi-sign-out"></i>
+      </button>
+    </div>
+  </div>
+</header>

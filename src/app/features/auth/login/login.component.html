@@ -1,0 +1,81 @@
+<div class="login-page">
+  <p-card styleClass="login-card">
+    <ng-template pTemplate="header">
+      <div class="login-header">
+        <i class="pi pi-building-columns login-icon"></i>
+        <h2>Banking Portal</h2>
+        <p>Sign in to your account</p>
+      </div>
+    </ng-template>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Email -->
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          pInputText
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          [class.ng-invalid]="email?.invalid && email?.touched"
+          [class.ng-dirty]="email?.touched"
+        />
+        @if (email?.invalid && email?.touched) {
+          @if (email?.errors?.['required']) {
+            <small class="p-error">Email is required.</small>
+          } @else if (email?.errors?.['invalidEmail']) {
+            <small class="p-error">Please enter a valid email address.</small>
+          }
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <label for="password">Password</label>
+        <p-password
+          inputId="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          [feedback]="false"
+          [toggleMask]="true"
+          [fluid]="true"
+          [inputStyleClass]="password?.invalid && password?.touched ? 'ng-invalid ng-dirty' : ''"
+        />
+        @if (password?.invalid && password?.touched) {
+          <small class="p-error">Password is required.</small>
+        }
+      </div>
+
+      <!-- Login Error -->
+      @if (loginError) {
+        <p-message severity="error" [text]="loginError" styleClass="w-full mb-3" />
+      }
+
+      <!-- Submit -->
+      <p-button
+        type="submit"
+        label="Sign In"
+        icon="pi pi-sign-in"
+        [fluid]="true"
+        [disabled]="loginForm.invalid && loginForm.touched"
+      />
+
+      <!-- Demo Login-->
+      <div style="margin-top: 1rem;">
+        <p-button
+          type="button"
+          label="Demo Login"
+          severity="secondary"
+          [fluid]="true"
+          (onClick)="demoLogin()"
+        />
+      </div>
+
+      
+      <div class="demo-hint">
+        <small>Demo: admin@bank.com / Admin@123</small>
+      </div>
+    </form>
+  </p-card>
+</div>

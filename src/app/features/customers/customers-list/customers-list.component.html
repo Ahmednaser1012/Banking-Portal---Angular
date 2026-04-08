@@ -1,0 +1,51 @@
+<div class="page-header">
+  <h2 class="page-title">Customers</h2>
+  <p class="page-subtitle">Manage and view all bank customers</p>
+</div>
+
+<div class="card">
+
+  @if (loading()) {
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" class="mb" />
+    <p-skeleton height="40px" />
+  }
+
+  @if (error()) {
+    <p-message severity="error" [text]="error()!" />
+  }
+
+  @if (!loading() && !error()) {
+    <p-table
+      [value]="customers()"
+      [rows]="10"
+      [paginator]="true"
+      [globalFilterFields]="['name', 'CIF', 'email']"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="name">Name <p-sortIcon field="name" /></th>
+          <th pSortableColumn="CIF">CIF <p-sortIcon field="CIF" /></th>
+          <th pSortableColumn="segment">Segment <p-sortIcon field="segment" /></th>
+          <th pSortableColumn="email">Email <p-sortIcon field="email" /></th>
+          <th style="width:80px; text-align:center;">Action</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-customer>
+        <tr>
+          <td>{{ customer.name }}</td>
+          <td>{{ customer.CIF }}</td>
+          <td>{{ customer.segment }}</td>
+          <td>{{ customer.email }}</td>
+          <td style="text-align:center;">
+            <button class="view-btn" (click)="goToDetails(customer)" title="View Details">
+              <i class="pi pi-eye"></i>
+            </button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+
+</div>
